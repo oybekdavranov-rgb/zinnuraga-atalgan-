@@ -78,16 +78,15 @@ async def driver_info(
     name, car, phone = lines[0], lines[1], lines[2]
     data = await state.get_data()
     order_id = data.get("order_id")
-    order = await crud.get_order(session, order_id)
-    if not order or order.status != "searching":
-        await state.clear()
-        await message.answer(t("order_taken", lang))
-        return
 
+    # Atomik biriktirish — boshqa admin oldin olgan bo'lsa None qaytadi.
     order = await crud.assign_driver(
         session, order_id, message.from_user.id, name, car, phone
     )
     await state.clear()
+    if order is None:
+        await message.answer(t("order_taken", lang))
+        return
 
     # Yo'lovchini o'z tilida xabardor qilamiz.
     passenger = await crud.get_user(session, order.user_id)
@@ -128,7 +127,12 @@ async def reject_order(call: CallbackQuery, session: AsyncSession, lang: str, bo
         await call.answer(t("order_taken", lang), show_alert=True)
         return
 
-    order = await crud.cancel_order(session, order_id, call.from_user.id)
+    # Atomik rad etish.
+    ok = await crud.cancel_order(session, order_id, call.from_user.id)
+    if not ok:
+        await call.answer(t("order_taken", lang), show_alert=True)
+        return
+
     passenger = await crud.get_user(session, order.user_id)
     plang = passenger.language if (passenger and passenger.language) else "uz"
     try:

@@ -54,6 +54,8 @@ class Order(Base):
     from_city: Mapped[str] = mapped_column(String(64))
     to_city: Mapped[str] = mapped_column(String(64))
     phone: Mapped[str] = mapped_column(String(32))
+    # Ketish sanasi (DD.MM.YYYY) va vaqti (SS:DD).
+    departure_date: Mapped[str] = mapped_column(String(16), default="")
     departure_time: Mapped[str] = mapped_column(String(16))
     # searching | confirmed | cancelled
     status: Mapped[str] = mapped_column(String(16), default="searching", index=True)

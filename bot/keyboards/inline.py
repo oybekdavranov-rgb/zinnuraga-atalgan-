@@ -34,6 +34,24 @@ def city_kb(lang: str) -> InlineKeyboardMarkup:
     return b.as_markup()
 
 
+def date_kb(lang: str) -> InlineKeyboardMarkup:
+    b = InlineKeyboardBuilder()
+    b.button(text=t("btn_today", lang), callback_data="date:today")
+    b.button(text=t("btn_tomorrow", lang), callback_data="date:tomorrow")
+    b.button(text=t("btn_date_manual", lang), callback_data="date:manual")
+    b.button(text=t("btn_back", lang), callback_data="back:city")
+    b.adjust(2, 1, 1)
+    return b.as_markup()
+
+
+def active_order_kb(lang: str, order_id: int) -> InlineKeyboardMarkup:
+    b = InlineKeyboardBuilder()
+    b.button(text=t("btn_cancel_my_order", lang), callback_data=f"myorder:cancel:{order_id}")
+    b.button(text=t("btn_close", lang), callback_data="myorder:close")
+    b.adjust(1)
+    return b.as_markup()
+
+
 def order_actions_kb(lang: str, order_id: int) -> InlineKeyboardMarkup:
     b = InlineKeyboardBuilder()
     b.button(text=t("btn_confirm", lang), callback_data=f"order:confirm:{order_id}")

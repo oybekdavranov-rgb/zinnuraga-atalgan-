@@ -15,6 +15,13 @@ class Settings(BaseSettings):
     db_password: str = "postgres"
     db_name: str = "shaharlararo"
 
+    # Redis (ixtiyoriy) — FSM holatlarini saqlash uchun.
+    # Berilmasa, MemoryStorage ishlatiladi.
+    redis_url: str | None = None
+
+    # Anti-flood: bir foydalanuvchi xabarlari orasidagi minimal interval (soniya).
+    throttle_rate: float = 0.5
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

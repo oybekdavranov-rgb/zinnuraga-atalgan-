@@ -18,12 +18,20 @@ LANGUAGES = ("uz", "ru", "en")
 
 TEXTS: dict[str, dict[str, str]] = {
     "uz": {
+        # --- Boot / futuristik ---
+        "boot_connecting": "Tizimga ulanmoqda...",
+        "boot_syncing": "Yo'nalishlar yuklanmoqda...",
+        "boot_ready": "✅ Tizim tayyor",
         "choose_language": "🌐 Tilni tanlang / Выберите язык / Choose your language:",
         "language_set": "✅ Til o'rnatildi.",
         "welcome": (
+            "🛰 <b>SHAHARLARARO</b>\n"
+            "<i>— kelajak yo'llari —</i>\n"
+            "━━━━━━━━━━━━━━━\n"
             "Assalomu alaykum, {name}! 👋\n\n"
-            "🚕 <b>Shaharlararo</b> taksi buyurtma botiga xush kelibsiz.\n"
-            "Quyidagi menyudan foydalaning:"
+            "Siz <b>aqlli taksi tizimi</b>ga ulandingiz.\n"
+            "Bir necha soniyada yo'nalish tanlab, mashina buyurtma qiling. 🚀\n\n"
+            "Quyidagi menyudan boshlang 👇"
         ),
         "menu_order": "🚕 Buyurtma berish",
         "menu_language": "🌐 Til",
@@ -32,8 +40,9 @@ TEXTS: dict[str, dict[str, str]] = {
             "🚕 <b>Shaharlararo</b> — shaharlararo taksi buyurtma boti.\n\n"
             "1️⃣ «🚕 Buyurtma berish» tugmasini bosing\n"
             "2️⃣ Yo'nalish va shaharni tanlang\n"
-            "3️⃣ Telefon raqamingizni yuboring\n"
-            "4️⃣ Ketish vaqtini yozing\n\n"
+            "3️⃣ Ketish sanasini tanlang\n"
+            "4️⃣ Telefon raqamingizni yuboring\n"
+            "5️⃣ Ketish vaqtini yozing va tasdiqlang\n\n"
             "So'ng operator siz uchun mashina topadi va haydovchi ma'lumotini yuboradi.\n\n"
             "💵 To'lov manzilga yetib borgach, haydovchi bilan kelishilgan holda amalga oshiriladi."
         ),
@@ -41,6 +50,13 @@ TEXTS: dict[str, dict[str, str]] = {
         "btn_to_tashkent": "🏙 Toshkentga",
         "btn_from_tashkent": "🚗 Toshkentdan",
         "ask_city": "🏘 Shaharni tanlang:",
+        "ask_date": "🗓 Ketish sanasini tanlang:",
+        "btn_today": "📅 Bugun",
+        "btn_tomorrow": "📅 Ertaga",
+        "btn_date_manual": "🗓 Boshqa kun",
+        "ask_date_manual": "🗓 Sanani <b>KK.OO</b> ko'rinishida yozing (masalan 25.09):",
+        "invalid_date": "❌ Sana noto'g'ri. Iltimos, <b>KK.OO</b> ko'rinishida yozing (masalan 25.09).",
+        "date_past": "❌ O'tib ketgan sanani tanlab bo'lmaydi. Bugun yoki keyingi kunni tanlang.",
         "btn_back": "⬅️ Orqaga",
         "btn_cancel": "❌ Bekor qilish",
         "ask_phone": (
@@ -57,6 +73,17 @@ TEXTS: dict[str, dict[str, str]] = {
             "❌ Vaqt noto'g'ri. Iltimos, <b>SS:DD</b> ko'rinishida yozing "
             "(masalan 16:21)."
         ),
+        "order_summary": (
+            "🧾 <b>Buyurtma tafsilotlari</b>\n"
+            "━━━━━━━━━━━━━━━\n"
+            "📍 Yo'nalish: {route}\n"
+            "🗓 Sana: {date}\n"
+            "🕐 Vaqt: {time}\n"
+            "📞 Telefon: {phone}\n"
+            "━━━━━━━━━━━━━━━\n"
+            "Hammasi to'g'rimi?"
+        ),
+        "btn_submit": "✅ Tasdiqlash",
         "searching": (
             "🔎 <b>Mashina qidirilmoqda...</b>\n\n"
             "Buyurtmangiz qabul qilindi. Operator tez orada siz uchun mashina topadi "
@@ -65,6 +92,7 @@ TEXTS: dict[str, dict[str, str]] = {
         "order_confirmed_user": (
             "✅ <b>Mashina topildi!</b>\n\n"
             "📍 Yo'nalish: {route}\n"
+            "🗓 Sana: {date}\n"
             "🕐 Vaqt: {time}\n\n"
             "🚗 Haydovchi: <b>{name}</b>\n"
             "🔢 Mashina: <b>{car}</b>\n"
@@ -76,10 +104,21 @@ TEXTS: dict[str, dict[str, str]] = {
             "Iltimos, birozdan so'ng qayta urinib ko'ring."
         ),
         "flow_cancelled": "❌ Bekor qilindi.",
+        "active_order_exists": (
+            "⏳ Sizda faol buyurtma bor:\n\n"
+            "📍 {route}\n🗓 {date}\n🕐 {time}\n\n"
+            "Yangi buyurtma berish uchun avval uni bekor qiling."
+        ),
+        "btn_cancel_my_order": "❌ Buyurtmani bekor qilish",
+        "btn_close": "🔙 Yopish",
+        "my_order_cancelled": "✅ Buyurtmangiz bekor qilindi.",
+        "my_order_not_found": "ℹ️ Buyurtma topilmadi yoki allaqachon yakunlangan.",
+        "error_generic": "⚠️ Xatolik yuz berdi. Iltimos, /start bosib qaytadan urinib ko'ring.",
         # --- Admin / staff ---
         "new_order_admin": (
             "🆕 <b>Yangi buyurtma #{id}</b>\n\n"
             "📍 {route}\n"
+            "🗓 {date}\n"
             "🕐 {time}\n"
             "📞 {phone}\n"
             "👤 {user}"
@@ -142,12 +181,19 @@ TEXTS: dict[str, dict[str, str]] = {
         "please_start": "Iltimos, /start buyrug'ini bosing.",
     },
     "ru": {
+        "boot_connecting": "Подключение к системе...",
+        "boot_syncing": "Загрузка маршрутов...",
+        "boot_ready": "✅ Система готова",
         "choose_language": "🌐 Tilni tanlang / Выберите язык / Choose your language:",
         "language_set": "✅ Язык установлен.",
         "welcome": (
+            "🛰 <b>SHAHARLARARO</b>\n"
+            "<i>— дороги будущего —</i>\n"
+            "━━━━━━━━━━━━━━━\n"
             "Здравствуйте, {name}! 👋\n\n"
-            "🚕 Добро пожаловать в бот заказа междугороднего такси "
-            "<b>Shaharlararo</b>.\nВоспользуйтесь меню ниже:"
+            "Вы подключились к <b>умной системе такси</b>.\n"
+            "За несколько секунд выберите маршрут и закажите машину. 🚀\n\n"
+            "Начните с меню ниже 👇"
         ),
         "menu_order": "🚕 Заказать такси",
         "menu_language": "🌐 Язык",
@@ -156,8 +202,9 @@ TEXTS: dict[str, dict[str, str]] = {
             "🚕 <b>Shaharlararo</b> — бот заказа междугороднего такси.\n\n"
             "1️⃣ Нажмите «🚕 Заказать такси»\n"
             "2️⃣ Выберите направление и город\n"
-            "3️⃣ Отправьте номер телефона\n"
-            "4️⃣ Укажите время отправления\n\n"
+            "3️⃣ Выберите дату поездки\n"
+            "4️⃣ Отправьте номер телефона\n"
+            "5️⃣ Укажите время и подтвердите\n\n"
             "Затем оператор найдёт для вас машину и пришлёт данные водителя.\n\n"
             "💵 Оплата — по прибытии, по договорённости с водителем."
         ),
@@ -165,6 +212,13 @@ TEXTS: dict[str, dict[str, str]] = {
         "btn_to_tashkent": "🏙 В Ташкент",
         "btn_from_tashkent": "🚗 Из Ташкента",
         "ask_city": "🏘 Выберите город:",
+        "ask_date": "🗓 Выберите дату поездки:",
+        "btn_today": "📅 Сегодня",
+        "btn_tomorrow": "📅 Завтра",
+        "btn_date_manual": "🗓 Другой день",
+        "ask_date_manual": "🗓 Введите дату в формате <b>ДД.ММ</b> (например 25.09):",
+        "invalid_date": "❌ Неверная дата. Пожалуйста, введите в формате <b>ДД.ММ</b> (например 25.09).",
+        "date_past": "❌ Нельзя выбрать прошедшую дату. Выберите сегодня или позже.",
         "btn_back": "⬅️ Назад",
         "btn_cancel": "❌ Отмена",
         "ask_phone": (
@@ -181,6 +235,17 @@ TEXTS: dict[str, dict[str, str]] = {
             "❌ Неверное время. Пожалуйста, введите в формате <b>ЧЧ:ММ</b> "
             "(например 16:21)."
         ),
+        "order_summary": (
+            "🧾 <b>Детали заказа</b>\n"
+            "━━━━━━━━━━━━━━━\n"
+            "📍 Направление: {route}\n"
+            "🗓 Дата: {date}\n"
+            "🕐 Время: {time}\n"
+            "📞 Телефон: {phone}\n"
+            "━━━━━━━━━━━━━━━\n"
+            "Всё верно?"
+        ),
+        "btn_submit": "✅ Подтвердить",
         "searching": (
             "🔎 <b>Идёт поиск машины...</b>\n\n"
             "Ваш заказ принят. Оператор скоро найдёт машину и пришлёт данные "
@@ -189,6 +254,7 @@ TEXTS: dict[str, dict[str, str]] = {
         "order_confirmed_user": (
             "✅ <b>Машина найдена!</b>\n\n"
             "📍 Направление: {route}\n"
+            "🗓 Дата: {date}\n"
             "🕐 Время: {time}\n\n"
             "🚗 Водитель: <b>{name}</b>\n"
             "🔢 Машина: <b>{car}</b>\n"
@@ -200,9 +266,20 @@ TEXTS: dict[str, dict[str, str]] = {
             "Пожалуйста, попробуйте чуть позже."
         ),
         "flow_cancelled": "❌ Отменено.",
+        "active_order_exists": (
+            "⏳ У вас есть активный заказ:\n\n"
+            "📍 {route}\n🗓 {date}\n🕐 {time}\n\n"
+            "Чтобы оформить новый, сначала отмените его."
+        ),
+        "btn_cancel_my_order": "❌ Отменить заказ",
+        "btn_close": "🔙 Закрыть",
+        "my_order_cancelled": "✅ Ваш заказ отменён.",
+        "my_order_not_found": "ℹ️ Заказ не найден или уже завершён.",
+        "error_generic": "⚠️ Произошла ошибка. Пожалуйста, нажмите /start и попробуйте снова.",
         "new_order_admin": (
             "🆕 <b>Новый заказ #{id}</b>\n\n"
             "📍 {route}\n"
+            "🗓 {date}\n"
             "🕐 {time}\n"
             "📞 {phone}\n"
             "👤 {user}"
@@ -265,12 +342,19 @@ TEXTS: dict[str, dict[str, str]] = {
         "please_start": "Пожалуйста, нажмите /start.",
     },
     "en": {
+        "boot_connecting": "Connecting to the system...",
+        "boot_syncing": "Loading routes...",
+        "boot_ready": "✅ System ready",
         "choose_language": "🌐 Tilni tanlang / Выберите язык / Choose your language:",
         "language_set": "✅ Language set.",
         "welcome": (
+            "🛰 <b>SHAHARLARARO</b>\n"
+            "<i>— roads of the future —</i>\n"
+            "━━━━━━━━━━━━━━━\n"
             "Hello, {name}! 👋\n\n"
-            "🚕 Welcome to the <b>Shaharlararo</b> intercity taxi booking bot.\n"
-            "Use the menu below:"
+            "You are now connected to the <b>smart taxi system</b>.\n"
+            "In a few seconds, pick a route and book a car. 🚀\n\n"
+            "Start from the menu below 👇"
         ),
         "menu_order": "🚕 Book a ride",
         "menu_language": "🌐 Language",
@@ -279,8 +363,9 @@ TEXTS: dict[str, dict[str, str]] = {
             "🚕 <b>Shaharlararo</b> — an intercity taxi booking bot.\n\n"
             "1️⃣ Tap «🚕 Book a ride»\n"
             "2️⃣ Choose the direction and city\n"
-            "3️⃣ Share your phone number\n"
-            "4️⃣ Enter the departure time\n\n"
+            "3️⃣ Choose the departure date\n"
+            "4️⃣ Share your phone number\n"
+            "5️⃣ Enter the time and confirm\n\n"
             "Then an operator finds a car for you and sends the driver's details.\n\n"
             "💵 Payment is made on arrival, as agreed with the driver."
         ),
@@ -288,6 +373,13 @@ TEXTS: dict[str, dict[str, str]] = {
         "btn_to_tashkent": "🏙 To Tashkent",
         "btn_from_tashkent": "🚗 From Tashkent",
         "ask_city": "🏘 Choose a city:",
+        "ask_date": "🗓 Choose the departure date:",
+        "btn_today": "📅 Today",
+        "btn_tomorrow": "📅 Tomorrow",
+        "btn_date_manual": "🗓 Another day",
+        "ask_date_manual": "🗓 Enter the date as <b>DD.MM</b> (e.g. 25.09):",
+        "invalid_date": "❌ Invalid date. Please use the <b>DD.MM</b> format (e.g. 25.09).",
+        "date_past": "❌ You can't pick a past date. Choose today or later.",
         "btn_back": "⬅️ Back",
         "btn_cancel": "❌ Cancel",
         "ask_phone": (
@@ -304,6 +396,17 @@ TEXTS: dict[str, dict[str, str]] = {
             "❌ Invalid time. Please use the <b>HH:MM</b> format "
             "(e.g. 16:21)."
         ),
+        "order_summary": (
+            "🧾 <b>Order details</b>\n"
+            "━━━━━━━━━━━━━━━\n"
+            "📍 Route: {route}\n"
+            "🗓 Date: {date}\n"
+            "🕐 Time: {time}\n"
+            "📞 Phone: {phone}\n"
+            "━━━━━━━━━━━━━━━\n"
+            "Is everything correct?"
+        ),
+        "btn_submit": "✅ Confirm",
         "searching": (
             "🔎 <b>Looking for a car...</b>\n\n"
             "Your order has been received. An operator will find a car for you "
@@ -312,6 +415,7 @@ TEXTS: dict[str, dict[str, str]] = {
         "order_confirmed_user": (
             "✅ <b>A car has been found!</b>\n\n"
             "📍 Route: {route}\n"
+            "🗓 Date: {date}\n"
             "🕐 Time: {time}\n\n"
             "🚗 Driver: <b>{name}</b>\n"
             "🔢 Car: <b>{car}</b>\n"
@@ -323,9 +427,20 @@ TEXTS: dict[str, dict[str, str]] = {
             "Please try again a bit later."
         ),
         "flow_cancelled": "❌ Cancelled.",
+        "active_order_exists": (
+            "⏳ You already have an active order:\n\n"
+            "📍 {route}\n🗓 {date}\n🕐 {time}\n\n"
+            "To place a new one, please cancel it first."
+        ),
+        "btn_cancel_my_order": "❌ Cancel the order",
+        "btn_close": "🔙 Close",
+        "my_order_cancelled": "✅ Your order has been cancelled.",
+        "my_order_not_found": "ℹ️ Order not found or already completed.",
+        "error_generic": "⚠️ Something went wrong. Please tap /start and try again.",
         "new_order_admin": (
             "🆕 <b>New order #{id}</b>\n\n"
             "📍 {route}\n"
+            "🗓 {date}\n"
             "🕐 {time}\n"
             "📞 {phone}\n"
             "👤 {user}"

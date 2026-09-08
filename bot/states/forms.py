@@ -7,8 +7,10 @@ class OrderForm(StatesGroup):
 
     direction = State()  # Toshkentga / Toshkentdan
     city = State()       # shahar tanlash
+    date = State()       # ketish sanasi
     phone = State()      # telefon raqam
     time = State()       # ketish vaqti
+    confirm = State()    # yakuniy tasdiqlash
 
 
 class DriverForm(StatesGroup):

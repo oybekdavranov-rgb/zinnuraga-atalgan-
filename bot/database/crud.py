@@ -1,7 +1,7 @@
 """Ma'lumotlar bazasi bilan ishlash funksiyalari (CRUD)."""
 from collections.abc import Sequence
 
-from sqlalchemy import func, select
+from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from database.models import Admin, Order, User
@@ -76,6 +76,7 @@ async def create_order(
     from_city: str,
     to_city: str,
     phone: str,
+    departure_date: str,
     departure_time: str,
 ) -> Order:
     order = Order(
@@ -83,6 +84,7 @@ async def create_order(
         from_city=from_city,
         to_city=to_city,
         phone=phone,
+        departure_date=departure_date,
         departure_time=departure_time,
     )
     session.add(order)
@@ -96,6 +98,16 @@ async def get_order(session: AsyncSession, order_id: int) -> Order | None:
     return res.scalar_one_or_none()
 
 
+async def get_active_order(session: AsyncSession, user_id: int) -> Order | None:
+    """Foydalanuvchining tugallanmagan (qidirilayotgan) buyurtmasi."""
+    res = await session.execute(
+        select(Order)
+        .where(Order.user_id == user_id, Order.status == "searching")
+        .order_by(Order.id.desc())
+    )
+    return res.scalars().first()
+
+
 async def assign_driver(
     session: AsyncSession,
     order_id: int,
@@ -104,28 +116,55 @@ async def assign_driver(
     car: str,
     phone: str,
 ) -> Order | None:
-    order = await get_order(session, order_id)
-    if order:
-        order.status = "confirmed"
-        order.admin_id = admin_id
-        order.driver_name = name
-        order.driver_car = car
-        order.driver_phone = phone
-        await session.commit()
-        await session.refresh(order)
-    return order
+    """Haydovchini atomik biriktiradi. Buyurtma allaqachon olingan bo'lsa None."""
+    stmt = (
+        update(Order)
+        .where(Order.id == order_id, Order.status == "searching")
+        .values(
+            status="confirmed",
+            admin_id=admin_id,
+            driver_name=name,
+            driver_car=car,
+            driver_phone=phone,
+        )
+    )
+    res = await session.execute(stmt)
+    await session.commit()
+    if res.rowcount and res.rowcount > 0:
+        return await get_order(session, order_id)
+    return None
 
 
 async def cancel_order(
     session: AsyncSession, order_id: int, admin_id: int
-) -> Order | None:
-    order = await get_order(session, order_id)
-    if order:
-        order.status = "cancelled"
-        order.admin_id = admin_id
-        await session.commit()
-        await session.refresh(order)
-    return order
+) -> bool:
+    """Admin buyurtmani atomik rad etadi. Muvaffaqiyat bo'lsa True."""
+    stmt = (
+        update(Order)
+        .where(Order.id == order_id, Order.status == "searching")
+        .values(status="cancelled", admin_id=admin_id)
+    )
+    res = await session.execute(stmt)
+    await session.commit()
+    return bool(res.rowcount and res.rowcount > 0)
+
+
+async def cancel_own_order(
+    session: AsyncSession, order_id: int, user_id: int
+) -> bool:
+    """Foydalanuvchi o'z buyurtmasini bekor qiladi (atomik)."""
+    stmt = (
+        update(Order)
+        .where(
+            Order.id == order_id,
+            Order.user_id == user_id,
+            Order.status == "searching",
+        )
+        .values(status="cancelled")
+    )
+    res = await session.execute(stmt)
+    await session.commit()
+    return bool(res.rowcount and res.rowcount > 0)
 
 
 # ----------------------------- Admins -------------------------------------

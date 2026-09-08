@@ -1,6 +1,6 @@
 # 🚕 Shaharlararo — Telegram taksi bot
 
-Shaharlararo taksi buyurtma boti. Yo'lovchi bot orqali yo'nalish, telefon va
+Shaharlararo taksi buyurtma boti. Yo'lovchi bot orqali yo'nalish, sana, telefon va
 ketish vaqtini yuboradi → buyurtma adminlarga boradi → admin haydovchi
 biriktiradi → yo'lovchiga haydovchi ma'lumoti keladi.
 
@@ -9,71 +9,90 @@ To'lov manzilga yetib borgach, haydovchi bilan kelishilgan holda amalga oshirila
 
 ## ✨ Imkoniyatlar
 
-- 🌐 **3 til**: O'zbekcha / Ruscha / Inglizcha
-- 🧭 **2 bosqichli yo'nalish tanlash**: Toshkentga / Toshkentdan → shahar
-- 📞 Telefon raqamni tugma yoki qo'lda kiritish
-- 🕐 Ketish vaqtini kiritish (`SS:DD`, masalan `16:21`)
-- ✅ Admin buyurtmani tasdiqlab, **haydovchi ma'lumotini** (ism, mashina, tel)
-  yo'lovchiga yuboradi
+- 🛰 **Futuristik `/start`** — "boot" animatsiyasi + aqlli tizim dizayni
+- 🌐 **3 til**: O'zbekcha / Ruscha / Inglizcha (to'liq i18n)
+- 🧭 **2 bosqichli yo'nalish**: Toshkentga / Toshkentdan → shahar
+- 🗓 **Sana tanlash**: Bugun / Ertaga / Boshqa kun (KK.OO)
+- 📞 Telefon (kontakt yoki qo'lda) + 🕐 vaqt (`SS:DD`)
+- 🧾 **Tasdiqlash ekrani** + har bosqichda **⬅️ Orqaga**
+- ✅ Admin buyurtmani tasdiqlab, **haydovchi ma'lumotini** yo'lovchiga yuboradi
 - 👑 **Rollar**: bitta **staff** (bosh admin) + bir nechta **admin**
 - ➕ Staff adminlarni Telegram ID orqali qo'shadi/o'chiradi
 - 📢 Staff barcha foydalanuvchilarga **reklama** (rasm + matn) tarqatadi
+
+## 🔒 Xavfsizlik va ishonchlilik
+
+- 🛡 **HTML-escaping** — barcha foydalanuvchi matni ekranlanadi (injection'dan himoya)
+- 🚦 **Anti-flood (throttling)** middleware — spamdan himoya
+- 1️⃣ Bir foydalanuvchida bir vaqtda **bitta faol buyurtma** (o'zi bekor qila oladi)
+- ⚛️ **Atomik** buyurtma tasdiqlash/rad etish (race condition yo'q)
+- 📉 Reklamada faqat botni **bloklagan** userlar belgilanadi (vaqtinchalik xatolar emas)
+- 🧯 **Global error-handler** + logging
 
 ## 📁 Struktura
 
 ```
 bot/
-├── bot.py              # kirish nuqtasi
-├── config.py           # .env sozlamalari
+├── bot.py                 # kirish nuqtasi
+├── config.py              # .env sozlamalari
 ├── requirements.txt
 ├── .env.example
-├── database/           # models, engine, crud
-├── handlers/           # user, admin, staff
-├── keyboards/          # reply + inline tugmalar
-├── states/             # FSM holatlari
-├── middlewares/        # DB sessiya + til
-├── utils/              # matn formatlash
-└── locales/            # 3 tilli matnlar + shaharlar
+├── Dockerfile
+├── docker-compose.yml     # bot + PostgreSQL + Redis
+├── database/              # models, engine, crud (async SQLAlchemy 2)
+├── handlers/              # user, admin, staff
+├── keyboards/             # reply + inline
+├── states/                # FSM holatlari
+├── middlewares/           # db (sessiya+til) + throttling
+├── utils/                 # format (escaping) + animation (boot)
+└── locales/               # 3 tilli matnlar + shaharlar
 ```
 
-## 🚀 O'rnatish
+## 🚀 O'rnatish (2 yo'l)
 
-### 1. Talablar
-- Python 3.10+
-- PostgreSQL 13+
+### A) Docker orqali (tavsiya etiladi) 🐳
 
-### 2. Loyihani tayyorlash
+`.env` faylini to'ldiring (`BOT_TOKEN`, `STAFF_ID`), so'ng:
 ```bash
 cd bot
-python -m venv .venv
-source .venv/bin/activate      # Windows: .venv\Scripts\activate
+cp .env.example .env      # BOT_TOKEN va STAFF_ID ni yozing
+docker compose up -d --build
+```
+Bu bot + PostgreSQL + Redis'ni birga ishga tushiradi. Loglar:
+```bash
+docker compose logs -f bot
+```
+
+### B) Qo'lda
+
+**Talablar:** Python 3.10+, PostgreSQL 13+ (ixtiyoriy: Redis)
+```bash
+cd bot
+python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-```
-
-### 3. Sozlamalar
-```bash
-cp .env.example .env
-```
-`.env` faylini to'ldiring:
-- `BOT_TOKEN` — [@BotFather](https://t.me/BotFather) dan olingan token
-- `STAFF_ID` — bosh adminning Telegram ID'si ([@userinfobot](https://t.me/userinfobot))
-- `DB_*` — PostgreSQL ulanish ma'lumotlari
-
-### 4. Bazani yaratish
-```bash
+cp .env.example .env       # BOT_TOKEN, STAFF_ID, DB_* to'ldiring
 createdb shaharlararo
+python bot.py
 ```
 Jadvallar bot birinchi ishga tushganda avtomatik yaratiladi.
 
-### 5. Ishga tushirish
-```bash
-python bot.py
-```
+## ⚙️ .env sozlamalari
+
+| O'zgaruvchi | Tavsif |
+|-------------|--------|
+| `BOT_TOKEN` | [@BotFather](https://t.me/BotFather) tokeni |
+| `STAFF_ID` | Bosh admin Telegram ID ([@userinfobot](https://t.me/userinfobot)) |
+| `DB_*` yoki `DATABASE_URL` | PostgreSQL ulanishi |
+| `REDIS_URL` | *(ixtiyoriy)* FSM'ni Redis'da saqlash |
+| `THROTTLE_RATE` | Anti-flood intervali (soniya, standart 0.5) |
+
+> 💡 `REDIS_URL` berilmasa `MemoryStorage` ishlatiladi (bot qayta ishga tushsa
+> yarim buyurtmalar yo'qoladi). Ishlab chiqarish uchun Redis tavsiya etiladi.
 
 ## 👤 Foydalanish
 
-**Yo'lovchi:** `/start` → tilni tanlaydi → «🚕 Buyurtma berish» → yo'nalish →
-shahar → telefon → vaqt → «Mashina qidirilmoqda».
+**Yo'lovchi:** `/start` → til → «🚕 Buyurtma berish» → yo'nalish → shahar →
+sana → telefon → vaqt → **tasdiqlash** → «Mashina qidirilmoqda».
 
 **Admin:** buyurtma xabarini oladi → «✅ Tasdiqlash» → haydovchi ma'lumotini
 kiritadi (3 qator: ism, mashina raqami, telefon) → yo'lovchiga yuboriladi.
@@ -92,6 +111,6 @@ Boshqa hech qanday joyni o'zgartirish shart emas.
 
 ## 📝 Eslatma
 
-- FSM storage hozircha `MemoryStorage` (deploy oson). Ishlab chiqarish (production)
-  uchun `RedisStorage`'ga o'tish tavsiya etiladi.
+- Loyiha jadvallarga `departure_date` ustuni qo'shdi. Agar **eski** baza bo'lsa,
+  jadvallarni qayta yarating (yoki migratsiya qo'shing). Yangi bazada avtomatik.
 - `.env` fayli hech qachon git'ga qo'shilmaydi (`.gitignore` da).

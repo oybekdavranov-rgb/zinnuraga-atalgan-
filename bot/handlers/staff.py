@@ -2,6 +2,7 @@
 import asyncio
 
 from aiogram import Bot, F, Router
+from aiogram.exceptions import TelegramForbiddenError, TelegramRetryAfter
 from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, Message
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -154,9 +155,25 @@ async def broadcast_send(
                 message_id=data["message_id"],
             )
             sent += 1
-        except Exception:
+        except TelegramForbiddenError:
+            # Faqat shu holatda user botni bloklagan/o'chirgan — belgilaymiz.
             failed += 1
             await crud.mark_blocked(session, user.telegram_id, True)
+        except TelegramRetryAfter as e:
+            # Flood limit — kutamiz va bir marta qayta urinamiz.
+            await asyncio.sleep(e.retry_after)
+            try:
+                await bot.copy_message(
+                    chat_id=user.telegram_id,
+                    from_chat_id=data["from_chat_id"],
+                    message_id=data["message_id"],
+                )
+                sent += 1
+            except Exception:
+                failed += 1
+        except Exception:
+            # Vaqtinchalik xato — userni bloklangan deb belgilamaymiz.
+            failed += 1
         # Telegram flood limitidan saqlanish uchun kichik pauza.
         await asyncio.sleep(0.05)
 
