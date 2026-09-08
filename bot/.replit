@@ -1,0 +1,10 @@
+entrypoint = "bot.py"
+run = "pip install -r requirements.txt && python bot.py"
+
+[nix]
+channel = "stable-24_05"
+
+[env]
+# Replit'da PostgreSQL o'rniga SQLite ishlatamiz (tashqi baza kerak emas).
+DATABASE_URL = "sqlite+aiosqlite:///shaharlararo.db"
+PYTHONUNBUFFERED = "1"
