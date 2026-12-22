@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Sallagul guldastasi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Belgilardan terilgan uchta sallagul: o'sadi, ochiladi, iplarga yoyiladi va qayta to'ladi.">
+<meta name="theme-color" content="#000000">
+
+<!-- Asosiy sayt kabi bu sahifa ham qidiruvga chiqmasin -->
+<meta name="robots" content="noindex, nofollow">
+
+<!-- Ko'rinish g'oyasi: diamondart.dev (Instagram). Kod va formulalar shu sahifa uchun alohida yozilgan. -->
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20' fill='%23f58aa5'%3E%3Cg id='p'%3E%3Cellipse cy='-5' rx='3.6' ry='4.8'/%3E%3Cellipse cy='-5' rx='3.6' ry='4.8' transform='rotate(72)'/%3E%3Cellipse cy='-5' rx='3.6' ry='4.8' transform='rotate(144)'/%3E%3Cellipse cy='-5' rx='3.6' ry='4.8' transform='rotate(216)'/%3E%3Cellipse cy='-5' rx='3.6' ry='4.8' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='2.6' fill='%23ffe2b0'/%3E%3C/svg%3E">
+
+<style>
+/* Inconsolata (SIL Open Font License), faqat kerakli belgilar: matn uchun ham, gullar uchun ham */
+@font-face {
+  font-family: Inconsolata;
+  src: url(data:font/woff2;base64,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) format('woff2');
+}
+
+:root {
+  color-scheme: dark;
+  --paper: #efefef;
+  --text: #e8e6e8;
+  --sign: #a09da1;
+  --dim: #77747c;
+  --word: #ff8a9f;
+  --call: #82b7f2;
+  --num: #ffd39b;
+  --name: #93d8cb;
+  --note: #938b97;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+
+html {
+  background: #000;
+  color: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body { font: clamp(14px, .95vw, 20px)/1.4 Inconsolata, ui-monospace, Menlo, Consolas, monospace; }
+
+/* Tik ekran: tepada gullar, pastda kod */
+main {
+  display: grid;
+  grid-template-rows: min(62vh, 109vw) minmax(0, 1fr);
+  grid-template-rows: min(62dvh, 109vw) minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  min-height: 540px;
+}
+
+.art { position: relative; min-width: 0; overflow: hidden; }
+
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.touch {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible { outline: 2px solid #ffd1dc; outline-offset: 2px; }
+
+.message {
+  position: absolute;
+  inset: auto 10% 45%;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 16px;
+}
+
+.desk {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  row-gap: 8px;
+  min-width: 0;
+  padding: 4px clamp(16px, 5.3vw, 40px) clamp(16px, 3vh, 40px);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+
+h1 { font: inherit; font-size: 1.43em; }
+
+#hold {
+  min-height: 44px;
+  margin-right: -12px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--sign);
+  font: inherit;
+  font-size: 1.07em;
+  cursor: pointer;
+}
+
+button { touch-action: manipulation; }
+
+#hold:hover { color: var(--paper); }
+
+/* Kod pastdan yuqoriga suriladi, tepadagi qatorlar qorong'iga singadi */
+.code {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  contain: strict;
+  color: var(--text);
+  -webkit-mask-image: linear-gradient(transparent, #000 5em);
+  mask-image: linear-gradient(transparent, #000 5em);
+}
+
+.code div {
+  display: grid;
+  grid-template-columns: 3ch minmax(0, 1fr);
+  column-gap: 2ch;
+  flex: none;
+}
+
+.code i { color: var(--dim); font-style: normal; text-align: right; }
+
+.code span {
+  padding-left: calc((var(--in) + 4) * 1ch);
+  text-indent: -4ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.code b { font-weight: inherit; }
+
+.code div:last-child span::after {      /* kursor */
+  content: '';
+  display: inline-block;
+  width: .45em;
+  height: 1.05em;
+  vertical-align: -.2em;
+  background: #fff;
+}
+
+.sign { color: var(--sign); }
+.word { color: var(--word); }
+.call { color: var(--call); }
+.num  { color: var(--num); }
+.name { color: var(--name); }
+.note { color: var(--note); }
+
+@media (max-width: 480px) {
+  body { font-size: 13px; }
+  h1 { font-size: 20px; }
+  #hold { font-size: 15px; }
+}
+
+/* Yotiq ekran: chapda gullar, o'ngda kod */
+@media (min-aspect-ratio: 11/10) {
+  main {
+    grid-template: minmax(0, 1fr) / minmax(0, 1.3fr) minmax(0, 1fr);
+    min-height: 320px;
+  }
+  .desk { padding: clamp(8px, 5vh, 56px) clamp(16px, 4vw, 64px) clamp(16px, 5vh, 56px) 0; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="art" aria-label="Guldasta">
+    <canvas id="scene" role="img" aria-label="Qora fonda uchta pushti sallagul: novdalar o'sadi, gullar ochiladi, navbat bilan iplarga yoyiladi va qayta to'ladi."></canvas>
+    <button class="touch" type="button" aria-label="O'ngdagi gulni qayta ochish"></button>
+    <button class="touch" type="button" aria-label="Chapdagi gulni qayta ochish"></button>
+    <button class="touch" type="button" aria-label="Tepadagi gulni qayta ochish"></button>
+    <noscript><p class="message">Gullar JavaScript yordamida chiziladi. Brauzer sozlamalarida JavaScript'ni yoqing.</p></noscript>
+    <p class="message" id="old" hidden>Bu brauzerda WebGL2 yo'q, shuning uchun gullar chizilmadi. Sahifani yangilangan Chrome, Safari yoki Firefox'da oching.</p>
+  </section>
+  <section class="desk" aria-label="Sahifa kodi">
+    <header>
+      <h1>sallagul.html</h1>
+      <button id="hold" type="button" hidden>To'xtatish</button>
+    </header>
+    <div class="code" aria-hidden="true"></div>
+  </section>
+</main>
+
+<script>
+/* ------------------------------------------------------------
+   SALLAGUL — belgilardan terilgan uchta sallagul
+   Sof frontend: kutubxonasiz, WebGL2, bitta fayl.
+   Panelda yozilayotgan kod — aynan shu skriptning o'zi.
+   ------------------------------------------------------------ */
+(() => {
+  'use strict';
+
+  const SELF = document.currentScript.textContent.replace(/^\n/, '');
+  const $ = selector => document.querySelector(selector);
+  const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 1. Guldasta ----------
+     O'lchov birligi: rasm eni 7.2, bo'yi 7.84.
+     (0, 0) — pastda o'rtada, novdalar chiqadigan joy. */
+  const ART = { w: 7.2, h: 7.84, cols: 288, dist: 26 };
+  const SUN = [-.4243, .5657, .7071];   // yorug'lik chap tepadan tushadi
+
+  // at — markazi, r — radiusi, face — qaragan tomoni,
+  // petals — gulbarglar soni, open — qanchalik ochilgani
+  const FLOWERS = [
+    { at: [.98, 3.26, .34], r: 1.22, face: [.08, .06, 1], petals: 38, open: 1, seed: 11 },
+    { at: [-.96, 4.27, .02], r: 1.08, face: [-.24, .36, 1], petals: 34, open: .94, seed: 29 },
+    { at: [.79, 5.98, -.16], r: 1.25, face: [-.04, .42, 1], petals: 30, open: .86, seed: 47 }
+  ];
+
+  const STEMS = [
+    [[-.38, -.15], [-.18, .84], [.12, 1.74], [.5, 2.29], [.96, 2.96]],
+    [[-.38, -.15], [-.32, .94], [-.35, 1.74], [-.42, 2.44], [-.6, 3.14], [-.82, 3.69], [-.98, 4.16]],
+    [[-.38, -.15], [-.2, .84], [.1, 1.74], [.33, 2.64], [.43, 3.54], [.52, 4.54], [.66, 5.44], [.74, 5.90]]
+  ];
+
+  // novdadagi barglar: egri chiziqning to'rt nuqtasi va eni
+  const LEAVES = [
+    { p: [[-.13, 1.5], [-.2, 2.05], [-.62, 2.42], [-1.35, 2.12]], w: .17 },
+    { p: [[-.17, 1.46], [-.3, 1.2], [-.58, .8], [-.59, .3]], w: .12 },
+    { p: [[-.2, .3], [.22, .22], [.3, .62], [.72, 1.04]], w: .15 }
+  ];
+
+  // Lentalar yo'li, 720 x 784 kadr nuqtalarida:
+  // [qaysi gul, tusi (0 — pushti, 1 — oqish), oldindami, eni, yo'l]
+  const RIBBONS = [
+    [0, 1, 1, 25, '372 540 327 523 293 507 267 483 233 472 210 487 209 513 231 534'],
+    [0, 0, 0, 20, '392 548 333 553 293 557 280 533 263 513 226 505'],
+    [0, 0, 0, 19, '478 560 490 610 493 640 517 657 534 646 521 621 536 597'],
+    [0, 0, 0, 21, '535 440 580 410 598 398 597 380 580 367 562 378'],
+    [0, 1, 1, 24, '520 380 553 391 580 413 589 442 575 470'],
+    [0, 1, 0, 19, '430 420 384 382 372 356 388 338 415 335 428 350'],
+    [0, 0, 1, 17, '372 505 350 520 330 545 318 560 330 575 350 562 345 535'],
+    [0, 0, 1, 16, '500 545 536 552 552 572 535 588 512 580 520 560 548 548'],
+    [1, 1, 0, 20, '225 395 193 417 167 431 137 431 124 411 137 392 160 389 184 402'],
+    [1, 0, 0, 24, '215 380 167 387 137 380 121 357 131 338 162 336'],
+    [1, 1, 0, 19, '205 335 170 333 143 317 136 293 150 270 178 260'],
+    [1, 1, 1, 27, '300 385 277 417 256 440 263 467 293 476 333 465 370 440 381 412'],
+    [1, 0, 0, 19, '250 270 262 226 280 214 298 226 290 250 268 262'],
+    [1, 1, 0, 30, '255 265 262 220 254 186 238 166 222 160'],
+    [1, 1, 0, 30, '262 265 268 215 282 184 290 160 282 146'],
+    [1, 0, 0, 20, '320 330 353 314 380 300 391 284 376 266 360 274'],
+    [1, 1, 1, 18, '330 372 352 350 372 352 372 374 352 380 344 364'],
+    [2, 1, 0, 21, '480 160 533 141 555 136 576 110 577 80 566 69 552 90 545 119'],
+    [2, 1, 0, 23, '470 235 507 267 533 287 560 287 587 267 600 247 588 242 565 256'],
+    [2, 0, 0, 21, '460 240 500 280 527 293 547 304 543 321 523 327 502 317'],
+    [2, 1, 1, 25, '318 205 326 233 358 262 400 271 428 274'],
+    [2, 1, 0, 24, '412 230 405 275 409 300 404 336'],
+    [2, 1, 0, 24, '430 230 440 285 456 310 448 342'],
+    [2, 1, 0, 20, '440 110 430 63 415 42 397 38 392 52'],
+    [2, 0, 0, 18, '415 130 405 98 403 80 388 66 371 72 368 92'],
+    [2, 0, 1, 15, '452 262 470 270 490 278 488 296 470 299 462 286 474 279'],
+    [2, 0, 0, 24, '470 110 492 60 512 42 530 36 526 60']
+  ];
+
+  const SPARKS = [[.24, 4.72], [-2.06, 3.66], [2.17, 2.64], [1.73, 1.96], [.13, 1.46],
+    [1.05, 4.86], [-1.04, 6.02], [.78, 1.24], [2.05, 3.8], [-1.62, 3.42]];
+
+  // Vaqt jadvali, soniyada. Tartib: o'ng gul, chap gul, tepadagi gul.
+  const BUD = [1.06, 1.44, 1.72];       // kurtak paydo bo'ladi
+  const FILL = [2.53, 2.85, 3.10];      // rang o'zakdan tashqariga to'ladi
+  const WAVE = 7.75, GAP = .95;         // birinchi yoyilish va gullar orasidagi navbat
+  const CYCLE = 11, BREATH = 5.4;       // yoyilish takrori va o'zak nurining nafasi
+  const FULL = 1.65;                    // rang chegarasining to'liq yo'li
+
+  /* ---------- 2. Yordamchilar ---------- */
+  const TAU = Math.PI * 2;
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const unit = a => { const l = Math.hypot(...a) || 1; return a.map(x => x / l); };
+
+  // takrorlanuvchi tasodif: guldasta har safar bir xil chiqadi
+  function random(seed) {
+    return () => {
+      seed = seed + 0x6D2B79F5 | 0;
+      let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  // silliq kezuvchi son: 0..1 yo'l bo'ylab -1 va 1 orasida
+  function drift(rnd, turns) {
+    const stop = Array.from({ length: turns + 2 }, () => 2 * rnd() - 1);
+    return u => {
+      const i = Math.min(turns, u * turns | 0);
+      return stop[i] + (stop[i + 1] - stop[i]) * smooth(0, 1, u * turns - i);
+    };
+  }
+
+  // gul o'qi atrofidagi uchta yo'nalish
+  function basis(face) {
+    const n = unit(face), e = unit(cross([0, 1, 0], n));
+    return [...e, ...cross(n, e), ...n];
+  }
+
+  // nuqtalardan silliq o'tadigan yo'l (Catmull-Rom)
+  function spline(points, n) {
+    const at = i => points[clamp(i, 0, points.length - 1)], out = [];
+    for (let k = 0; k <= n; k++) {
+      const x = k / n * (points.length - 1), i = Math.min(points.length - 2, x | 0), t = x - i;
+      out.push([0, 1].map(d => {
+        const [a, b, c, e] = [at(i - 1)[d], at(i)[d], at(i + 1)[d], at(i + 2)[d]];
+        return b + .5 * t * (c - a + t * (2 * a - 5 * b + 4 * c - e + t * (3 * b - a - 3 * c + e)));
+      }));
+    }
+    return out;
+  }
+
+  // yo'lni teng qadamlarga bo'ladi
+  function even(path, step) {
+    const out = [path[0]];
+    let left = step;
+    for (let i = 1; i < path.length; i++) {
+      let a = path[i - 1], d = Math.hypot(path[i][0] - a[0], path[i][1] - a[1]);
+      for (; d >= left; left = step) {
+        a = a.map((x, j) => x + (path[i][j] - x) * left / d);
+        out.push(a);
+        d -= left;
+      }
+      left -= d;
+    }
+    return out;
+  }
+
+  /* ---------- 3. Shaderlar ---------- */
+  const HEAD = `#version 300 es
+  precision highp float;
+  uniform mat4 uView, uSun;
+  uniform vec3 uEye;
+  uniform vec4 uPlace[3];   // gul markazi va radiusi
+  uniform mat3 uTurn[3];    // gulning burilishi
+  uniform vec4 uState[3];   // o'lchami, ochilgani, rang chegarasi, o'zak nuri
+  uniform float uTime;
+  const vec3 SUN = vec3(${SUN});
+
+  float dice(float n) { return fract(sin(n * 12.9898) * 43758.5453); }
+  float soft(float x) {     // bir o'lchovli silliq shovqin, -1..1
+    float i = floor(x), f = x - i;
+    return mix(dice(i), dice(i + 1.), f * f * (3. - 2. * f)) * 2. - 1.;
+  }
+  `;
+
+  const PETAL = `
+  layout(location = 0) in vec2 aAt;     // s: tagidan uchigacha 0..1, v: chetdan chetga -1..1
+  layout(location = 1) in vec4 aPetal;  // qatlami, burchagi, uzunligi, qaysi gulniki
+  layout(location = 2) in vec4 aSeed;   // har gulbargning to'rtta tasodifiy soni
+
+  // Gulbarg tekis parchadan yasaladi. O'rta chizig'i tagidan qiyalab chiqadi,
+  // "bo'g'im"idan keyin qayriladi: ichkilari o'zakni yopadi, tashqilari yoyiladi.
+  // So'ng eniga silindrga o'raladi, chetlarini esa shovqin burmalaydi.
+  vec3 petal(float s, float v) {
+    int g = int(aPetal.w + .5);
+    float layer = aPetal.x, open = uState[g].y;
+    float size = aPetal.z * uPlace[g].w * uState[g].x;
+
+    float lean = (.50 + .88 * layer) * mix(.4, 1., open) + .42 * (aSeed.x - .5);
+    float roll = mix(-1.6, 1.15 * pow(layer, .4) - 1., open) + .55 * (aSeed.y - .5);
+    float hinge = .35 + .3 * aSeed.z, angle = lean;
+    vec2 at = size * vec2(.05, .16 - .16 * layer);
+    for (int i = 0; i < 8; i++) {
+      angle = lean + roll * smoothstep(hinge - .4, hinge + .5, s * (float(i) + .5) / 8.);
+      at += size * s / 8. * vec2(sin(angle), cos(angle));
+    }
+
+    float wide = size * (.84 - .09 * layer) * pow(s, .62) * sqrt(1. - pow(s, 4.5));
+    float tube = size * mix(.44, 1.05, layer), wrap = wide * v / tube;
+    float near = 1. - (1. - v * v) * (1. - s * s * s);      // chetga qanchalik yaqin
+    float frill = soft(2.3 * v + 31. * aSeed.z) + .55 * soft(5.9 * v + 57. * aSeed.w);
+    float lift = tube * (1. - cos(wrap)) + wide * v * .5 * (aSeed.w - .5) + size * (.19 - .09 * layer) * frill * near * s;
+
+    vec2 way = vec2(cos(aPetal.y), sin(aPetal.y)), p = at + lift * vec2(-cos(angle), sin(angle));
+    vec3 local = vec3(way * p.x, p.y) + vec3(-way.y, way.x, 0.) * tube * sin(wrap);
+    return uPlace[g].xyz + uTurn[g] * local;
+  }`;
+
+  const PETAL_VS = HEAD + PETAL + `
+  out vec3 vAt, vNormal;
+  out vec2 vEdge;
+  flat out vec4 fPetal, fSeed;
+  void main() {
+    float s = min(aAt.x, .992), e = s < .5 ? .02 : -.02;
+    vAt = petal(s, aAt.y);
+    vNormal = cross(petal(s + e, aAt.y) - vAt, petal(s, aAt.y + .03) - vAt) * sign(e) + 1e-7;
+    vEdge = aAt; fPetal = aPetal; fSeed = aSeed;
+    gl_Position = uView * vec4(vAt, 1.);
+  }`;
+
+  const SHADE_VS = HEAD + PETAL + `
+  void main() { gl_Position = uSun * vec4(petal(min(aAt.x, .992), aAt.y), 1.); }`;
+  const SHADE_FS = `#version 300 es
+  void main() {}`;
+
+  // Bitta shader, ikki ko'rinish: rangli gulbarg va rentgendagi kabi shaffof kontur
+  const petalFS = wire => HEAD + `
+  uniform highp sampler2DShadow uShade;
+  in vec3 vAt, vNormal;
+  in vec2 vEdge;
+  flat in vec4 fPetal, fSeed;
+  out vec4 oColor;
+
+  // Rang zinapoyasi: soyadan shu'lagacha to'rt pog'ona
+  vec3 ladder(float x, vec3 a, vec3 b, vec3 c, vec3 d) {
+    x = 2.5 * clamp(x, 0., 1.2);
+    return x < 1. ? mix(a, b, x) : x < 2. ? mix(b, c, x - 1.) : mix(c, d, x - 2.);
+  }
+
+  // Tashqi gulbarglar pushti, o'zakka yaqinlari shaftoli va qaymoq rang
+  vec3 silk(float light, float warm) {
+    vec3 cool = ladder(light, vec3(.20, .05, .09), vec3(.50, .15, .24), vec3(1., .36, .48), vec3(1., .66, .72));
+    vec3 gold = ladder(light, vec3(.20, .06, .05), vec3(.56, .20, .15), vec3(1., .47, .36), vec3(1., .88, .62));
+    return mix(cool, gold, warm);
+  }
+
+  float shade(vec3 p) {                 // quyosh bu nuqtani ko'radimi
+    vec3 q = (uSun * vec4(p, 1.)).xyz * .5 + .5;
+    vec2 e = 1.7 / vec2(textureSize(uShade, 0));
+    float sum = 0.;
+    for (int i = 0; i < 4; i++)
+      sum += texture(uShade, vec3(q.xy + e * vec2(i % 2 * 2 - 1, i / 2 * 2 - 1), q.z - .0022));
+    return sum * .25;
+  }
+
+  void main() {
+    int g = int(fPetal.w + .5);
+    float s = vEdge.x, v = vEdge.y, away = distance(vAt, uPlace[g].xyz) / uPlace[g].w;
+    float full = 1. - smoothstep(-.13, .05, away + .06 * (fSeed.x - .5) - uState[g].z);
+    ${wire ? '' : 'if (fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584)))) >= full) discard;'}
+
+    vec3 eye = normalize(uEye - vAt), n = normalize(vNormal);
+    if (dot(n, eye) < 0.) n = -n;
+    float facing = dot(n, SUN), lit = ${wire ? '1.' : 'shade(vAt + n * .022 * sign(facing))'};
+    float light = .08 + .14 * s + (facing > 0. ? .92 * facing : -.42 * facing) * (.22 + .78 * lit);
+    light *= mix(.80, 1.42, smoothstep(2.6, 6.2, vAt.y));     // yorug'lik tepadan: yuqoridagi gul yorqinroq
+    float warm = 1. - smoothstep(.16, .72, away + .25 * (fSeed.w - .5));
+    vec2 px = fwidth(vEdge) + 1e-5;     // chetgacha necha piksel qolgani
+    float gap = min((1. - abs(v)) / px.y, (1. - s) / px.x), pulse = soft(4. * s + 3. * v + 40. * fSeed.y);
+    float streak = .65 * soft(8. * v + 90. * fSeed.x) + .35 * soft(21. * v + 70. * fSeed.y);     // ipak tolalari
+
+    ${wire ? `
+    float rim = pow(max(0., 1. - abs(dot(n, eye))), 3.);
+    float line = (1. - smoothstep(.7, 1.9, gap)) * smoothstep(.30, .62, s) * (.75 + .5 * pulse) * (1.4 - .35 * fPetal.x);
+    vec3 veil = mix(vec3(.100, .055, .068), vec3(.150, .050, .042), warm) * (.16 + 1.1 * light + .9 * rim) * (1. + .6 * streak) * smoothstep(-.1, .5, s);
+    vec3 edge = mix(vec3(.50, .19, .28), mix(vec3(1., .78, .81), vec3(1., .88, .66), warm), smoothstep(.25, .95, light));
+    oColor = vec4(max(veil * (1. - full), edge * line), 0.) * smoothstep(.05, .4, uState[g].x);` : `
+    float core = uState[g].w * exp(-2.2 * away * away);
+    light *= 1. + .55 * streak * smoothstep(.1, .7, s);
+    vec3 color = silk(light + .25 * core, warm) + vec3(1., .40, .32) * core * .6;
+    float line = (1. - smoothstep(1.2, 3., gap)) * (.65 + .4 * pulse);
+    oColor = vec4(mix(color, mix(vec3(1., .80, .82), vec3(1., .92, .70), warm) * (.40 + .90 * light), clamp(line, 0., .92)), 1.);`}
+  }`;
+
+  const LEAF_VS = HEAD + `
+  layout(location = 0) in vec2 aAt;
+  layout(location = 1) in vec4 aFrom;   // boshlanishi va birinchi tayanch
+  layout(location = 2) in vec4 aTo;     // ikkinchi tayanch va uchi
+  layout(location = 3) in vec2 aLeaf;   // eni, navbati
+  out vec3 vAt, vNormal;
+  out vec2 vEdge;
+  vec3 leaf(float s, float v) {
+    float r = 1. - s;
+    vec2 p = r * r * r * aFrom.xy + 3. * r * r * s * aFrom.zw + 3. * r * s * s * aTo.xy + s * s * s * aTo.zw;
+    vec2 d = normalize(r * r * (aFrom.zw - aFrom.xy) + 2. * r * s * (aTo.xy - aFrom.zw) + s * s * (aTo.zw - aTo.xy));
+    float wide = aLeaf.x * pow(max(0., sin(3.1416 * pow(s * .985 + .005, .72))), .85);
+    float wave = .10 * sin(9. * s + 2. * v + aLeaf.y * 2.);
+    return vec3(p + vec2(-d.y, d.x) * wide * v * .92, -.42 + wide * (.55 * abs(v) + wave) + .25 * s);
+  }
+  void main() {
+    float s = aAt.x * smoothstep(.8 + .2 * aLeaf.y, 1.7 + .2 * aLeaf.y, uTime);
+    vAt = leaf(s, aAt.y);
+    vAt.xy += .02 * s * s * sin(uTime * 1.1 + aLeaf.y * 2. + vec2(0., 1.4));
+    vNormal = cross(leaf(s + .02, aAt.y) - leaf(s, aAt.y), leaf(s, aAt.y + .05) - leaf(s, aAt.y));
+    vEdge = aAt;
+    gl_Position = uView * vec4(vAt, 1.);
+  }`;
+  const LEAF_FS = HEAD + `
+  in vec3 vAt, vNormal;
+  in vec2 vEdge;
+  out vec4 oColor;
+  void main() {
+    vec3 n = normalize(vNormal);
+    if (n.z < 0.) n = -n;
+    float light = .25 + .75 * max(0., dot(n, SUN)), s = vEdge.x, v = abs(vEdge.y);
+    float veins = pow(abs(sin(26. * (s - .30 * v))), 14.) * .35 + (1. - smoothstep(0., .09, v)) * .5;
+    vec3 color = mix(vec3(.044, .066, .055), vec3(.130, .200, .160), light) * (.75 + veins);
+    color += vec3(.10, .15, .12) * smoothstep(.88, .99, v) * .8;
+    oColor = vec4(color * smoothstep(.8, 1.7, uTime), 1.);
+  }`;
+
+  // Novda va lentalar — ingichka nurli nuqtalar. Uchi oldinda yugurib, yo'lni chizib boradi.
+  const THREAD_VS = HEAD + `
+  layout(location = 0) in vec4 aAt;     // joyi; w — yo'lning qaysi ulushida
+  layout(location = 1) in vec4 aSide;   // yo'lga ko'ndalang yo'nalish; w — tebranish navbati
+  layout(location = 2) in vec4 aLook;   // yorug'ligi, o'sish navbati, tusi, egasi
+  uniform vec4 uThread[3];              // lenta soati, novda uchi, gulning siljigani
+  uniform float uDot;
+  out vec3 vColor;
+  const vec3 YOUNG[5] = vec3[5](vec3(1., .42, .60), vec3(.93, .89, .97),
+    vec3(.95, .34, .54), vec3(1., .74, .82), vec3(.80, .26, .44));
+  const vec3 RIPE[5] = vec3[5](vec3(1., .42, .60), vec3(.93, .89, .97),
+    vec3(.68, .24, .31), vec3(.88, .56, .45), vec3(.33, .34, .18));
+
+  void main() {
+    int owner = int(aLook.w + .5), g = owner % 3, hue = int(aLook.z + .5);
+    bool stem = owner > 2;
+    float u = aAt.w, ripe = smoothstep(2.6, 5., uTime), turn = 6.2832 * (uTime / 5.4 + aSide.w);
+    float grown = clamp((uThread[g].x - aLook.y) / 1.3, 0., 1.);
+    float tip = stem ? uThread[g].y - aLook.y : 1.03 * (1. - pow(1. - grown, 3.));
+    float behind = tip - u;             // o'sayotgan uchidan qancha orqada
+
+    vec3 p = aAt.xyz;
+    if (stem) p.xy += uThread[g].zw * u * u;
+    else {                              // ildizi qo'zg'almaydi, uchi shamolda tebranadi
+      p += aSide.xyz * u * u * (.075 * sin(turn) + .018 * sin(3. * turn - 8. * u));
+      p = uPlace[g].xyz + uTurn[g] * p;
+    }
+    float spark = 1.3 * exp(-28. * max(behind, 0.)) * (1. - smoothstep(.85, 1., tip));
+    float loose = 1. - smoothstep(0., 1.2, uState[g].z);
+    vColor = mix(YOUNG[hue], RIPE[hue], ripe) * aLook.x * smoothstep(0., .02, behind) * (1. + spark);
+    vColor *= stem ? 1. - .25 * ripe : 1. + .1 * loose;
+    gl_Position = behind > 0. ? uView * vec4(p, 1.) : vec4(9., 9., 9., 1.);
+    gl_PointSize = uDot;
+  }`;
+  const THREAD_FS = `#version 300 es
+  precision mediump float;
+  in vec3 vColor;
+  out vec4 oColor;
+  void main() { oColor = vec4(vColor * (1. - smoothstep(.12, .5, length(gl_PointCoord - .5))), 0.); }`;
+
+  const SPARK_VS = HEAD + `
+  layout(location = 0) in vec4 aAt;     // joyi, navbati, davri
+  uniform float uDot;
+  out float vPower;
+  void main() {
+    float beat = fract(uTime / aAt.w + aAt.z);
+    vPower = smoothstep(0., .1, beat) * (1. - smoothstep(.16, .36, beat)) * smoothstep(3.2, 4.2, uTime);
+    gl_Position = uView * vec4(aAt.xy, 1.9, 1.);
+    gl_PointSize = uDot * (6. + 4. * vPower);
+  }`;
+  const SPARK_FS = `#version 300 es
+  precision mediump float;
+  in float vPower;
+  out vec4 oColor;
+  void main() {
+    vec2 p = abs(gl_PointCoord - .5) * 2., ray = (1. - smoothstep(.02, .16, p)) * (1. - p.yx) * (1. - p.yx);
+    float star = 2.4 * max(ray.x, ray.y) + 1.5 * (1. - smoothstep(0., .28, length(p)));
+    oColor = vec4(vec3(1., .93, .95) * vPower * star, 0.);
+  }`;
+
+  const QUAD_VS = `#version 300 es
+  void main() { gl_Position = vec4(gl_VertexID == 1 ? 3. : -1., gl_VertexID == 2 ? 3. : -1., 0., 1.); }`;
+
+  // Tutun: guldasta atrofidagi yumshoq bug' va gullar orasidan ko'tarilgan ingichka tolalar
+  const SMOKE_FS = `#version 300 es
+  precision highp float;
+  uniform vec4 uWorld;                  // pikseldan guldasta o'lchoviga
+  uniform float uTime, uSmoke;
+  out vec4 oColor;
+  float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+  float noise(vec2 p) {
+    vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+    return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+  }
+  float cloud(vec2 p) {
+    float sum = 0., k = .5;
+    for (int i = 0; i < 4; i++) { sum += k * noise(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p; k *= .5; }
+    return sum;
+  }
+  float spot(vec2 p, vec2 at, vec2 r) { p = (p - at) / r; return exp(-dot(p, p)); }
+
+  void main() {
+    vec2 p = gl_FragCoord.xy * uWorld.xy + uWorld.zw, q = vec2(p.x, p.y * .8 - uTime * .22);
+    vec2 warp = vec2(cloud(q * .9 + 3.1), cloud(q * .9 + 8.7)) - .47;
+    float mist = .25 + 1.5 * cloud(q * .9 + warp * 1.8);
+    float cool = spot(p, vec2(-.45, 5.75), vec2(1.10, 1.30)) + .75 * spot(p, vec2(.95, 6.45), vec2(1.60, 1.15));
+    float warm = spot(p, vec2(-1.85, 4.65), vec2(.85, 1.00)) + .85 * spot(p, vec2(1.85, 4.65), vec2(.85, .95));
+
+    float wisps = 0.;
+    for (float k = 0.; k < 6.; k++) {
+      float up = p.y - 4.9 - .12 * k, free = smoothstep(0., 1.5, up);
+      float x = -1.05 + .27 * k + free * (.30 * sin(1.7 * up - .6 * uTime + 1.9 * k) + 1.1 * warp.x);
+      float d = (p.x - x) / (.035 + .045 * max(up, 0.));
+      wisps += exp(-d * d) * smoothstep(0., .5, up) * (1. - smoothstep(1.1, 3.1, up)) * (.55 + .45 * sin(2.3 * k + .35 * uTime));
+    }
+    oColor = vec4(uSmoke * (vec3(.30, .235, .275) * (cool * mist + .42 * wisps)
+                          + vec3(.27, .070, .145) * warm * mist), 1.);
+  }`;
+
+  // Sahnani katakchalarga yig'adi: katakning umumiy nuri unga mos belgini tanlaydi
+  const CELL_FS = `#version 300 es
+  precision highp float;
+  uniform sampler2D uScene, uHaze;
+  uniform ivec2 uFine;
+  uniform vec2 uGrid;
+  out vec4 oColor;
+  void main() {
+    ivec2 at = ivec2(gl_FragCoord.xy) * uFine;
+    vec3 sum = vec3(0.), top = vec3(0.);
+    for (int y = 0; y < uFine.y; y++) for (int x = 0; x < uFine.x; x++) {
+      vec3 c = texelFetch(uScene, at + ivec2(x, y), 0).rgb;
+      sum += c; top = max(top, c);
+    }
+    float body = texelFetch(uScene, at + uFine / 2, 0).a;
+    vec3 color = mix(sum / float(uFine.x * uFine.y), top, mix(.42, .16, body));
+    oColor = vec4(color + texture(uHaze, gl_FragCoord.xy / uGrid).rgb * (1. - .85 * body), 1.);
+  }`;
+
+  const BLUR_FS = `#version 300 es
+  precision highp float;
+  uniform sampler2D uFrom;
+  uniform vec2 uTo, uDir;
+  out vec4 oColor;
+  void main() {
+    vec2 at = gl_FragCoord.xy / uTo, dir = uDir / vec2(textureSize(uFrom, 0));
+    vec3 sum = texture(uFrom, at).rgb * .1964;
+    sum += (texture(uFrom, at + dir * 1.41).rgb + texture(uFrom, at - dir * 1.41).rgb) * .2969;
+    sum += (texture(uFrom, at + dir * 3.29).rgb + texture(uFrom, at - dir * 3.29).rgb) * .0945;
+    sum += (texture(uFrom, at + dir * 5.18).rgb + texture(uFrom, at - dir * 5.18).rgb) * .0104;
+    oColor = vec4(sum, 1.);
+  }`;
+
+  // Tasvir belgilar niqobi orqali ko'rinadi: belgi yorqin, atrofi xiraroq.
+  // Qorong'i katakka nuqta tushadi, yorug'iga "#", "@", "$".
+  const INK_FS = `#version 300 es
+  precision highp float;
+  uniform sampler2D uScene, uHaze, uCells, uNear, uFar, uGlyphs;
+  uniform vec2 uCell, uGrid;
+  uniform float uCount;
+  out vec4 oColor;
+  void main() {
+    vec2 cell = floor(gl_FragCoord.xy / uCell), in2 = gl_FragCoord.xy - cell * uCell;
+    vec2 uv = gl_FragCoord.xy / (uCell * uGrid);
+    vec4 sharp = texture(uScene, uv);
+    vec3 whole = texelFetch(uCells, ivec2(cell), 0).rgb;
+    vec3 color = mix(whole, sharp.rgb + texture(uHaze, uv).rgb * (1. - .85 * sharp.a), .78);
+    vec3 glow = texture(uNear, uv).rgb * .22 + texture(uFar, uv).rgb * .19;
+
+    float power = max(whole.r, max(whole.g, whole.b));
+    float pick = fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453);
+    float index = floor(clamp(power * .92 + (pick - .5) * .16, 0., .999) * uCount);
+    float ink = texelFetch(uGlyphs, ivec2(index * uCell.x + in2.x, uCell.y - 1. - in2.y), 0).r;
+    vec2 rim = smoothstep(0., .35, .5 - abs(in2 / uCell - .5));
+    float ground = (.95 + .05 * rim.x) * (.80 + .20 * rim.y);
+    vec3 lit = color * (.52 * ground + 1.20 * ink) + glow * vec3(1.15, .70, .86) * ground;
+    oColor = vec4(1. - exp(-1.18 * lit), 1.);
+  }`;
+
+  /* ---------- 4. Lentalar va novdalar ---------- */
+  const STEP = .02;                     // ikki nuqta orasi
+  const BARK = [3, 2, 4, 3, 2];         // novda tolalarining tuslari
+
+  // Lenta ikki yetakchi chiziq orasiga tortilgan tolalardan iborat. Yetakchilar
+  // o'zicha kezadi: uzoqlashsa lenta yoyiladi, kesishsa buralib qirrasi ko'rinadi.
+  function ribbon(out, rnd, path, o) {
+    const line = even(path, STEP), n = line.length - 1, turns = o.stem ? 2 : 3, phase = rnd();
+    const left = drift(rnd, turns), right = drift(rnd, turns);
+    for (let k = 0; k < o.count; k++) {
+      const w = clamp((k + .7 * (rnd() - .5)) / (o.count - 1)), edge = Math.abs(2 * w - 1);
+      const end = o.stem ? 1 : 1 - .3 * rnd(), late = o.begin + (o.stem ? .02 : .12) * rnd();
+      const light = o.light * (o.stem ? .22 + rnd() ** 1.6 : .16 + 1.1 * rnd() ** 2 + .3 * edge ** 8), hue = o.stem ? BARK[k % 5] : o.hue;
+      for (let i = 0; i <= n * end; i++) {
+        const u = i / n, [x, y, z] = line[i], a = line[Math.max(0, i - 1)], b = line[Math.min(n, i + 1)];
+        const [sx, sy] = unit([a[1] - b[1], b[0] - a[0]]);
+        const from = -.5 + o.loose * left(u), to = .5 + o.loose * right(u);
+        const off = o.wide * (from + (to - from) * w) * (o.stem ? 1 : .7 + .3 * smooth(0, .6, u));
+        const fade = o.stem ? 1 : Math.sin(Math.PI * (u / end) ** .7) ** .6;
+        if (fade > .02) out.push(...o.local([x + sx * off, y + sy * off, z + .5 * o.wide * (w - .5)], 1), u,
+          ...o.local([sx, sy, 0], 0), phase, light * fade, late, hue, o.owner);
+      }
+    }
+  }
+
+  function curls(out, rnd, flower, owner) {
+    // gul bilan birga burilishi uchun nuqtalar uning o'z o'qlariga o'tkaziladi
+    const q = basis(flower.face), [cx, cy, cz] = flower.at, r = flower.r;
+    const local = (p, k) => {
+      const d = [p[0] - k * cx, p[1] - k * cy, p[2] - k * cz];
+      return [0, 3, 6].map(i => q[i] * d[0] + q[i + 1] * d[1] + q[i + 2] * d[2]);
+    };
+    for (const [g, hue, front, wide, points] of RIBBONS) {
+      if (g !== owner) continue;
+      const n = points.split(' ').map(Number), knots = [];
+      for (let i = 0; i < n.length; i += 2) knots.push([(n[i] - 360) / 100, (784 - n[i + 1]) / 100]);
+      const path = spline(knots, 90).map(([x, y], i) => [x, y, cz + ((front ? .6 : -.1) - i / 450) * r]);
+      ribbon(out, rnd, path, { owner, local, hue, count: wide > 20 ? 8 : 6, wide: wide / 130, loose: .28,
+        light: hue ? 1.45 : 1.25, begin: .35 * rnd() });
+    }
+    // gulbarglar ortidagi jingalaklar: o'zak atrofida aylanib, uchi ilmoq bo'ladi.
+    // Ular faqat gul iplarga yoyilganda ko'rinadi
+    const N = 30;
+    for (let k = 0; k < N; k++) {
+      const at = k * 2.39996, from = r * (.12 + .62 * Math.sqrt(k / N)), hand = k % 3 ? 1 : -1, path = [];
+      const long = r * (.9 + .9 * rnd()), turn = 1.6 + 1.2 * rnd(), hook = 1.5 + 3 * rnd();
+      let x = cx + from * Math.cos(at), y = cy + from * Math.sin(at);
+      for (let i = 0; i <= 60; i++) {
+        const u = i / 60, way = at + hand * (1.2 + turn * u + hook * u ** 4);
+        path.push([x, y, cz + .1 * r]);
+        x += Math.cos(way) * long / 60;
+        y += Math.sin(way) * long / 60;
+      }
+      ribbon(out, rnd, path, { owner, local, hue: k % 4 ? 0 : 1, count: 5, wide: .09 + .12 * rnd(), loose: .4,
+        light: .72, begin: .3 * rnd() });
+    }
+  }
+
+  /* ---------- 5. WebGL ---------- */
+  const canvas = $('#scene');
+  const GRADES = [{ fine: [3, 5], dpr: 3 }, { fine: [2, 4], dpr: 2 }, { fine: [2, 3], dpr: 1.5 }];
+  let gl, scene, view, grade = 0, stale = true;
+
+  function program(vs, fs) {
+    const p = gl.createProgram(), at = {};
+    for (const [type, text] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, text);
+      gl.compileShader(s);
+      gl.attachShader(p, s);
+    }
+    gl.linkProgram(p);
+    p.at = name => name in at ? at[name] : at[name] = gl.getUniformLocation(p, name);
+    return p;
+  }
+
+  function check(p) {
+    if (gl.getProgramParameter(p, gl.LINK_STATUS) || gl.isContextLost()) return;
+    throw new Error([gl.getProgramInfoLog(p), ...gl.getAttachedShaders(p).map(s => gl.getShaderInfoLog(s))].join('\n'));
+  }
+
+  function buffer(data, target = gl.ARRAY_BUFFER) {
+    const b = gl.createBuffer();
+    gl.bindBuffer(target, b);
+    gl.bufferData(target, data, gl.STATIC_DRAW);
+    return b;
+  }
+
+  function attribs(b, sizes, first, stride, offset, each) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    sizes.forEach((n, i) => {
+      gl.enableVertexAttribArray(first + i);
+      gl.vertexAttribPointer(first + i, n, gl.FLOAT, false, stride * 4, offset * 4);
+      gl.vertexAttribDivisor(first + i, each);
+      offset += n;
+    });
+  }
+
+  function texture(filter = gl.LINEAR) {
+    const t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    for (const k of ['MIN_FILTER', 'MAG_FILTER']) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], filter);
+    for (const k of ['WRAP_S', 'WRAP_T']) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], gl.CLAMP_TO_EDGE);
+    return t;
+  }
+
+  function target(w, h, depth) {
+    const t = { w, h, tex: texture(), fb: gl.createFramebuffer() };
+    gl.texStorage2D(gl.TEXTURE_2D, 1, scene.format, w, h);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, t.fb);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t.tex, 0);
+    if (depth) {
+      t.z = gl.createRenderbuffer();
+      gl.bindRenderbuffer(gl.RENDERBUFFER, t.z);
+      gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, w, h);
+      gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, t.z);
+    }
+    return t;
+  }
+
+  function build() {
+    gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'high-performance' });
+    if (!gl) return false;
+    const half = gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float');
+    scene = { format: half ? gl.RGBA16F : gl.RGBA8 };
+    view = null;
+
+    const programs = {
+      solid: [PETAL_VS, petalFS(false)], wire: [PETAL_VS, petalFS(true)], shade: [SHADE_VS, SHADE_FS],
+      leaf: [LEAF_VS, LEAF_FS], thread: [THREAD_VS, THREAD_FS], spark: [SPARK_VS, SPARK_FS],
+      smoke: [QUAD_VS, SMOKE_FS], cell: [QUAD_VS, CELL_FS], blur: [QUAD_VS, BLUR_FS], ink: [QUAD_VS, INK_FS]
+    };
+    for (const k in programs) scene[k] = program(...programs[k]);
+    for (const k in programs) check(scene[k]);
+
+    // hamma gulbarg uchun bitta to'r, uchiga yaqin joyi zichroq
+    const N = 18, grid = [], index = [];
+    for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) grid.push(1 - (1 - i / N) ** 1.35, j / N * 2 - 1);
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+      const a = i * (N + 1) + j, b = a + N + 1;
+      index.push(a, b, a + 1, a + 1, b, b + 1);
+    }
+    const mesh = buffer(new Float32Array(grid)), faces = buffer(new Uint16Array(index), gl.ELEMENT_ARRAY_BUFFER);
+    scene.size = index.length;
+
+    const petals = [];
+    scene.flowers = FLOWERS.map((f, g) => {
+      const rnd = random(f.seed), from = petals.length;
+      for (let k = 0; k < f.petals; k++) {      // oltin burchak: har gulbarg oldingisidan 137.5 gradusda
+        const layer = k / (f.petals - 1), long = (.32 + .74 * layer ** .72) * (.86 + (.16 + .16 * layer) * rnd());
+        petals.push(layer, k * 2.39996 + .5 * (rnd() - .5), long, g, rnd(), rnd(), rnd(), rnd());
+      }
+      return { from, count: f.petals };
+    });
+    const seeds = buffer(new Float32Array(petals));
+    for (const f of scene.flowers) {
+      gl.bindVertexArray(f.vao = gl.createVertexArray());
+      attribs(mesh, [2], 0, 2, 0, 0);
+      attribs(seeds, [4, 4], 1, 8, f.from, 1);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, faces);
+    }
+
+    gl.bindVertexArray(scene.leaves = gl.createVertexArray());
+    attribs(mesh, [2], 0, 2, 0, 0);
+    attribs(buffer(new Float32Array(LEAVES.flatMap((l, i) => [...l.p.flat(), l.w, i]))), [4, 4, 2], 1, 10, 0, 1);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, faces);
+
+    const dots = [];
+    FLOWERS.forEach((f, g) => {
+      const rnd = random(f.seed * 7 + 5);
+      const path = spline(STEMS[g], 90).map(([x, y], i) => [x, y, -.45 + .35 * (i / 90) ** 2 + f.at[2] * i / 90]);
+      f.stem = even(path, STEP).length * STEP;
+      ribbon(dots, rnd, path, { owner: g + 3, local: p => p, stem: true, count: 7, wide: .23, loose: .25, light: 1.15, begin: 0 });
+      curls(dots, rnd, f, g);
+    });
+    gl.bindVertexArray(scene.threads = gl.createVertexArray());
+    attribs(buffer(new Float32Array(dots)), [4, 4, 4], 0, 12, 0, 0);
+    scene.dots = dots.length / 12;
+
+    const rnd = random(5);
+    gl.bindVertexArray(scene.sparks = gl.createVertexArray());
+    attribs(buffer(new Float32Array(SPARKS.flatMap(p => [...p, rnd(), 3.4 + 2.8 * rnd()]))), [4], 0, 4, 0, 0);
+    gl.bindVertexArray(null);
+
+    // soya xaritasi: quyosh tomondan ko'rilgan chuqurlik
+    const S = 1024, sun = scene.sun = { size: S, fb: gl.createFramebuffer() };
+    sun.tex = texture();
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE);
+    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, S, S);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, sun.fb);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, sun.tex, 0);
+    gl.drawBuffers([gl.NONE]);
+    const n = SUN, e = unit(cross([0, 1, 0], n)), u = cross(n, e), R = 3.3, Z = 4;
+    const lift = a => a[1] * 4.35;      // xarita markazi (0, 4.35, 0) da
+    sun.m = new Float32Array([0, 1, 2].flatMap(i => [e[i] / R, u[i] / R, -n[i] / Z, 0])
+      .concat(-lift(e) / R, -lift(u) / R, lift(n) / Z, 1));
+    return true;
+  }
+
+  // Belgilar atlasi: har belgining qoraligi o'lchanib, xiradan yorqinga saflanadi
+  function glyphs(w, h) {
+    const marks = [..." .,:;'-~+=*!i|/<>(){}[]czsvxnuoaeJLTYFZPXUHKAORBGDSQNW0123456789#%&@$M"];
+    const c = document.createElement('canvas');
+    [c.width, c.height] = [w * marks.length, h];
+    const x = c.getContext('2d', { willReadFrequently: true });
+    x.font = `${h * 1.42}px Inconsolata, monospace`;
+    x.textAlign = 'center';
+    x.fillStyle = '#fff';
+    const squeeze = .94 * w / x.measureText('M').width;
+    marks.forEach((m, i) => {
+      x.save(), x.beginPath();
+      x.rect(i * w, 0, w, h);             // belgi qo'shni katakka chiqmasin
+      x.clip();
+      x.translate((i + .5) * w, h * .93);
+      x.scale(squeeze, 1);
+      x.fillText(m, 0, 0);
+      x.restore();
+    });
+    const data = x.getImageData(0, 0, c.width, h).data;
+    const drawn = marks.map((m, i) => {
+      const px = Array.from({ length: w * h }, (_, p) => data[((p / w | 0) * c.width + i * w + p % w) * 4 + 3]);
+      return { px, sum: px.reduce((a, b) => a + b, 0) };
+    });
+    const count = 24, full = Math.max(...drawn.map(g => g.sum)), steps = [];
+    for (let k = 0; k < count; k++) {
+      const want = full * k / (count - 1);
+      steps.push(drawn.reduce((a, b) => Math.abs(b.sum - want) < Math.abs(a.sum - want) ? b : a));
+    }
+    const peak = Math.max(1, ...steps.flatMap(g => g.px)), out = new Uint8Array(w * count * h);
+    steps.forEach((g, i) => g.px.forEach((a, p) => { out[(p / w | 0) * w * count + i * w + p % w] = 255 * a / peak; }));
+    return { out, count };
+  }
+
+  // Ekran o'lchami o'zgarsa, to'r va oraliq rasmlar qayta tuziladi
+  function fit() {
+    const box = canvas.getBoundingClientRect(), { fine, dpr: most } = GRADES[grade];
+    const dpr = clamp(devicePixelRatio || 1, Math.min(2, most), most);
+    const W = Math.max(1, Math.round(box.width * dpr)), H = Math.max(1, Math.round(box.height * dpr));
+    stale = false;
+    if (view && view.W === W && view.H === H && view.fine === fine) return;
+    if (view) {
+      for (const t of view.all) { gl.deleteTexture(t.tex); gl.deleteFramebuffer(t.fb); gl.deleteRenderbuffer(t.z || null); }
+      gl.deleteTexture(view.glyphs);
+    }
+    canvas.width = W;
+    canvas.height = H;
+    const scale = Math.min(W / ART.w, H / ART.h);
+    const w = Math.max(4, Math.round(scale * ART.w / ART.cols)), h = Math.round(w * 1.6);     // maydaroq belgi o'qilmaydi
+    const cols = Math.ceil(W / w), rows = Math.ceil(H / h), part = k => [Math.ceil(cols / k), Math.ceil(rows / k)];
+    view = { W, H, w, h, cols, rows, scale, fine };
+    view.picture = target(cols * fine[0], rows * fine[1], true);
+    view.haze = target(...part(2));
+    view.cells = target(cols, rows);
+    view.near = [target(...part(2)), target(...part(2))];
+    view.far = [target(...part(4)), target(...part(4))];
+    view.all = [view.picture, view.haze, view.cells, ...view.near, ...view.far];
+
+    const { out, count } = Object.assign(view, glyphs(w, h));
+    view.glyphs = texture(gl.NEAREST);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, w * count, h, 0, gl.RED, gl.UNSIGNED_BYTE, out);
+
+    buttons.forEach((button, g) => {    // tugmalar gullarning ustiga tushadi
+      const f = FLOWERS[g], k = scale / dpr, r = f.r * k;
+      Object.assign(button.style, { width: `${2 * r}px`, height: `${2 * r}px`,
+        left: `${box.width / 2 + f.at[0] * k - r}px`, bottom: `${f.at[1] * k - r}px` });
+    });
+  }
+
+  /* ---------- 6. Harakat ----------
+     Kadr faqat vaqtga bog'liq: bir xil soniyada doim bir xil manzara. */
+  const touched = [-99, -99, -99];      // gul oxirgi marta qachon bosilgan
+  const tilt = { x: 0, y: 0, toX: 0, toY: 0 };
+
+  // Rang chegarasi: gul chetidan boshlab iplarga yoyiladi, so'ng o'zagidan qayta to'ladi
+  function unravel(t) {
+    if (t < 0) return FULL - .2;
+    return t < .5 ? FULL * (1 - t / .5) ** 1.6 - .2 : FULL * smooth(1.05, 1.7, t) - .2;
+  }
+
+  function pose(t, g) {
+    const f = FLOWERS[g], wave = t - WAVE - g * GAP, breath = TAU * (t / BREATH - .3 - .34 * g);
+    const born = t < BUD[g] ? 0 : 1 - (1 - clamp((t - BUD[g]) / .95)) ** 1.7;
+    const front = Math.min(FULL * smooth(0, .8, t - FILL[g]) - .2, unravel(wave < 0 ? -1 : wave % CYCLE), unravel(t - touched[g]));
+    const sx = .022 * Math.sin(breath), sy = .016 * Math.cos(breath / 2);
+    return {
+      place: [f.at[0] + sx, f.at[1] + sy, f.at[2], f.r],
+      turn: basis([f.face[0] + 1.6 * sx, f.face[1] + .035 * Math.cos(breath), f.face[2]]),
+      state: [born && .06 + .94 * born, f.open * (.35 + .65 * born) + 1.4 * sx, front, .19 + .17 * Math.cos(breath)],
+      thread: [t - FILL[g] + .12, t * 3.5 / f.stem, sx, sy]
+    };
+  }
+
+  // Kamera guldasta o'rtasiga qaraydi; rasmning pasti doim oynaning pastiga tegib turadi
+  function camera(t) {
+    const a = tilt.x + .03 * Math.sin(TAU * t / 13), b = tilt.y, D = ART.dist, mid = ART.h / 2;
+    const [ca, sa, cb, sb] = [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b)];
+    const turn = [[ca, 0, sa], [sb * sa, cb, -sb * ca], [-cb * sa, sb, cb * ca]];
+    const W = view.cols * view.w, H = view.rows * view.h, k = 2 * view.scale;
+    const lens = [[k / W, 0, (1 - view.W / W) / D, view.W / W - 1], [0, k / H, (1 - k * mid / H) / D, k * mid / H - 1],
+      [0, 0, -.2, 5 / D], [0, 0, -1 / D, 1]];
+    const m = new Float32Array(16);
+    lens.forEach((row, i) => {
+      for (let j = 0; j < 3; j++) m[j * 4 + i] = row[0] * turn[0][j] + row[1] * turn[1][j] + row[2] * turn[2][j];
+      m[12 + i] = row[3] - mid * m[4 + i];
+    });
+    return { m, eye: [turn[2][0] * D, mid + turn[2][1] * D, turn[2][2] * D] };
+  }
+
+  function paint(t) {
+    if (stale) fit();
+    const poses = FLOWERS.map((_, g) => pose(t, g)), cam = camera(t), dot = view.fine[0] * .92;
+    const [place, turn, state, thread] = ['place', 'turn', 'state', 'thread'].map(k => new Float32Array(poses.flatMap(p => p[k])));
+    const use = p => {
+      gl.useProgram(p);
+      gl.uniformMatrix4fv(p.at('uView'), false, cam.m);
+      gl.uniformMatrix4fv(p.at('uSun'), false, scene.sun.m);
+      gl.uniform3fv(p.at('uEye'), cam.eye);
+      gl.uniform4fv(p.at('uPlace[0]'), place);
+      gl.uniformMatrix3fv(p.at('uTurn[0]'), false, turn);
+      gl.uniform4fv(p.at('uState[0]'), state);
+      gl.uniform1f(p.at('uTime'), t);
+      return p;
+    };
+    const into = to => {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, to ? to.fb : null);
+      gl.viewport(0, 0, to ? to.w || to.size : view.W, to ? to.h || to.size : view.H);
+    };
+    const petals = when => scene.flowers.forEach((f, g) => {
+      if (!when(poses[g].state)) return;
+      gl.bindVertexArray(f.vao);
+      gl.drawElementsInstanced(gl.TRIANGLES, scene.size, gl.UNSIGNED_SHORT, 0, f.count);
+    });
+
+    // soya
+    into(scene.sun);
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthMask(true);
+    gl.clear(gl.DEPTH_BUFFER_BIT);
+    use(scene.shade);
+    petals(s => s[0] > 0);
+
+    // to'la ranglar
+    into(view.picture);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    use(scene.leaf);
+    gl.bindVertexArray(scene.leaves);
+    gl.drawElementsInstanced(gl.TRIANGLES, scene.size, gl.UNSIGNED_SHORT, 0, LEAVES.length);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, scene.sun.tex);
+    use(scene.solid);
+    petals(s => s[2] > -.1);
+
+    // kontur: qatlamlar yig'ilib oqarib ketmasligi uchun eng yorqini olinadi
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE);
+    gl.depthMask(false);
+    gl.disable(gl.DEPTH_TEST);
+    gl.blendEquation(gl.MAX);
+    use(scene.wire);
+    petals(s => s[0] > 0);
+
+    // tolalar va yulduzchalar: nurlari qo'shiladi
+    gl.blendEquation(gl.FUNC_ADD);
+    gl.enable(gl.DEPTH_TEST);
+    gl.uniform4fv(use(scene.thread).at('uThread[0]'), thread);
+    gl.uniform1f(scene.thread.at('uDot'), dot);
+    gl.bindVertexArray(scene.threads);
+    gl.drawArrays(gl.POINTS, 0, scene.dots);
+    gl.uniform1f(use(scene.spark).at('uDot'), dot);
+    gl.bindVertexArray(scene.sparks);
+    gl.drawArrays(gl.POINTS, 0, SPARKS.length);
+    gl.bindVertexArray(null);
+    gl.disable(gl.BLEND);
+    gl.disable(gl.DEPTH_TEST);
+
+    // tekis bosqichlar: tutun, katakchalar, yorug'lik taralishi, belgilar
+    const pass = (p, to, textures, set) => {
+      into(to);
+      gl.useProgram(p);
+      Object.entries(textures).forEach(([name, tex], i) => {
+        gl.activeTexture(gl.TEXTURE0 + i);
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.uniform1i(p.at(name), i);
+      });
+      set(p.at);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    const { picture, haze, cells, near, far, cols, rows, w, h, scale } = view;
+    pass(scene.smoke, haze, {}, at => {
+      gl.uniform4f(at('uWorld'), cols * w / haze.w / scale, rows * h / haze.h / scale, -view.W / 2 / scale, 0);
+      gl.uniform1f(at('uTime'), t);
+      gl.uniform1f(at('uSmoke'), smooth(1.7, 3.6, t) * (.2 + .8 * (.5 + .5 * Math.cos(TAU * (t - 3.9) / 10.4)) ** 2));
+    });
+    pass(scene.cell, cells, { uScene: picture.tex, uHaze: haze.tex }, at => {
+      gl.uniform2i(at('uFine'), ...view.fine);
+      gl.uniform2f(at('uGrid'), cols, rows);
+    });
+    for (const [from, to, x, y] of [[cells, near[0], 1, 0], [near[0], near[1], 0, 1], [near[1], far[0], 1.6, 0], [far[0], far[1], 0, 1.6]])
+      pass(scene.blur, to, { uFrom: from.tex }, at => {
+        gl.uniform2f(at('uTo'), to.w, to.h);
+        gl.uniform2f(at('uDir'), x, y);
+      });
+    pass(scene.ink, null, { uScene: picture.tex, uHaze: haze.tex, uCells: cells.tex, uNear: near[1].tex, uFar: far[1].tex,
+      uGlyphs: view.glyphs }, at => {
+      gl.uniform2f(at('uCell'), w, h);
+      gl.uniform2f(at('uGrid'), cols, rows);
+      gl.uniform1f(at('uCount'), view.count);
+    });
+  }
+
+  /* ---------- 7. Kod paneli ----------
+     Sahifa o'z manbasini o'qiydi va belgima-belgi qayta yozadi. */
+  const WORDS = new Set(('const let return for while if else new of in break continue throw try catch function '
+    + 'void uniform layout out flat precision discard true false null').split(' '));
+  const TYPES = new Set(('float int bool vec2 vec3 vec4 ivec2 mat2 mat3 mat4 sampler2D sampler2DShadow highp mediump '
+    + 'Math Object Array Set Promise Number Float32Array Uint8Array Uint16Array document').split(' '));
+  const ROWS = 80;                      // panelda saqlanadigan qatorlar
+  const PARTS = /(\/\/.*|\/\*.*)|('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")|((?:\d+\.?\d*|\.\d+)(?:e-?\d+)?)|([A-Za-z_$][\w$]*)|\s+|./g;
+
+  // qatorni rangli bo'laklarga ajratadi
+  function colorize(line) {
+    const parts = [];
+    let kind, defines = false;
+    for (const m of line.matchAll(PARTS)) {
+      const [text, note, quote, number, word] = m, last = parts[parts.length - 1];
+      if (note) kind = 'note';
+      else if (quote) kind = 'name';
+      else if (number) kind = 'num';
+      else if (word) kind = WORDS.has(text) ? 'word' : TYPES.has(text) ? 'name' : defines && line[m.index + text.length] === '(' ? 'call' : 'text';
+      else if (text.trim()) kind = 'sign';
+      if (text.trim()) defines = text === 'function' || TYPES.has(text);
+      if (last && last[0] === kind) last[1] += text; else parts.push([kind, text]);
+    }
+    return parts;
+  }
+
+  function typist(box) {
+    const lines = SELF.trimEnd().split('\n');
+    let inside = false, typed = 0, left = [], spot;
+    const book = lines.map(line => {
+      const bare = line.trimStart(), note = inside || bare.startsWith('/*');
+      if (note) inside = !bare.includes('*/');
+      return { indent: Math.max(0, line.length - bare.length - 2), parts: note ? [['note', bare]] : colorize(bare) };
+    });
+    const first = lines.findIndex(line => line.includes('vec3 petal(')) - 3;
+    let number = first - ROWS;
+
+    const open = () => {
+      const row = box.appendChild(document.createElement('div')), { indent, parts } = book[number];
+      row.style.setProperty('--in', indent);
+      row.append(document.createElement('i'), document.createElement('span'));
+      row.firstChild.textContent = number + 1;
+      spot = row.lastChild;
+      left = parts.map(part => [...part]);
+      number = (number + 1) % book.length;
+      if (box.children.length > ROWS) box.firstChild.remove();
+    };
+    const write = room => {             // room ta belgi yozadi va ortganini qaytaradi
+      if (!left.length) { open(); return room - 1; }
+      const part = left[0], text = part[1].slice(0, room);
+      if (!part.node) spot.append(part.node = Object.assign(document.createElement('b'), { className: part[0] }));
+      part.node.append(text);
+      part[1] = part[1].slice(text.length);
+      if (!part[1]) left.shift();
+      return room - text.length;
+    };
+
+    while (number !== first || left.length) write(1e4);     // panel bo'sh boshlanmaydi
+    return seconds => {
+      let room = Math.floor(seconds * 180) - typed;
+      typed += Math.max(0, room);
+      while (room > 0) room = write(room);
+    };
+  }
+
+  /* ---------- 8. Boshqaruv ---------- */
+  const buttons = document.querySelectorAll('.touch'), hold = $('#hold'), type = typist($('.code'));
+  let clock = CALM ? 6 : 0, last = 0, ticket = 0, playing = false, drawn = true, pace = 17;
+
+  function frame(now) {
+    const ms = now - last;
+    ticket = requestAnimationFrame(frame);
+    if (ms < 10) return;                // 120 Hz ekranda kadrlar yarmi yetarli
+    last = now;
+    clock += clamp(ms / 1000, 0, .1);   // yashirin oynadan qaytganda sakrab ketmaydi
+    tilt.x += (tilt.toX - tilt.x) * .06;
+    tilt.y += (tilt.toY - tilt.y) * .06;
+    show();
+    // qurilma ulgurmayotgan bo'lsa, aniqlikni bir pog'ona tushiradi
+    if (ms < 250 && clock > 2) pace += (ms - pace) * .04;
+    if (pace > 40 && grade < GRADES.length - 1) { grade++; pace = 17; stale = true; }
+  }
+
+  function show() {
+    if (drawn && !gl.isContextLost()) paint(clock);
+    type(clock);
+  }
+
+  function play(on) {
+    playing = on;
+    hold.textContent = on ? "To'xtatish" : 'Davom ettirish';
+    cancelAnimationFrame(ticket);
+    last = performance.now();
+    if (on) ticket = requestAnimationFrame(frame);
+  }
+
+  function start() {
+    try { drawn = build(); } catch (error) { console.error(error); drawn = false; }
+    $('#old').hidden = drawn;
+    buttons.forEach(button => { button.hidden = !drawn; });
+    hold.hidden = false;
+    show();
+    play(!CALM);
+  }
+
+  hold.addEventListener('click', () => play(!playing));
+  buttons.forEach((button, g) => button.addEventListener('click', () => {
+    if (clock < FILL[g] + .8 || clock - touched[g] < 1.8) return;
+    touched[g] = clock;
+    if (!playing) play(true);
+  }));
+  if (!CALM && matchMedia('(hover: hover)').matches) addEventListener('pointermove', e => {
+    tilt.toX = (e.clientX / innerWidth - .5) * .20;
+    tilt.toY = (e.clientY / innerHeight - .5) * .10;
+  }, { passive: true });
+
+  new ResizeObserver(() => { stale = true; if (gl && !playing) show(); }).observe(canvas);
+  canvas.addEventListener('webglcontextlost', e => e.preventDefault());
+  canvas.addEventListener('webglcontextrestored', () => { build(); stale = true; if (!playing) show(); });
+
+  // belgilar atlasi shu shriftda chiziladi, shuning uchun avval u yuklansin
+  document.fonts.load('16px Inconsolata').then(start, start);
+})();
+</script>
+</body>
+</html>
